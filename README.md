@@ -1,4 +1,7 @@
 Grain Storage Humidity Monitoring System
+Demo Video
+Project demonstration video:
+https://drive.google.com/file/d/1N0z11YWmfWBA5qO6nldXnYlooHlocWH6/view?usp=sharing
 
 1. Project Overview
 
@@ -261,7 +264,3 @@ Status: Danger
 - Out-of-range humidity values
 - Sensor stuck values
 
-Demo Video
-
-Project demonstration video:
-https://drive.google.com/file/d/1N0z11YWmfWBA5qO6nldXnYlooHlocWH6/view?usp=sharing
