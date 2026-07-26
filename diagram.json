@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "Grain Storage Monitor Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -120,
+      "left": 140,
+      "attrs": {
+        "temperature": "32.5",
+        "humidity": "78"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602-i2c",
+      "id": "lcd1",
+      "top": 180,
+      "left": 120,
+      "attrs": {
+        "pins": "i2c27"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alert",
+      "top": -80,
+      "left": -60,
+      "attrs": {
+        "color": "red",
+        "label": "ALERT (High Hum)"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -30,
+      "left": -60,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "v0" ] ],
+    [ "lcd1:SCL", "esp:22", "yellow", [ "v0" ] ],
+    [ "esp:2", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "led_alert:A", "red", [ "v0" ] ],
+    [ "led_alert:C", "esp:GND.1", "black", [ "v0" ] ]
+  ]
+}
