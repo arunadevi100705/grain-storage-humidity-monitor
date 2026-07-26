@@ -3,12 +3,14 @@ Demo Video
 Project demonstration video:
 https://drive.google.com/file/d/1N0z11YWmfWBA5qO6nldXnYlooHlocWH6/view?usp=sharing
 
+
+## Wokwi Simulation Link
 https://wokwi.com/projects/470623986376064001
 ESP32 Simulation (Wokwi)
 The sensing node is implemented using **ESP32 simulation in Wokwi**.
 The ESP32 reads humidity and temperature values using a **DHT22 sensor** and generates storage condition readings.
-## Wokwi Simulation Link
-https://wokwi.com/projects/470623986376064001
+
+
 ## Components Used
 - ESP32
 - DHT22 Humidity and Temperature Sensor
