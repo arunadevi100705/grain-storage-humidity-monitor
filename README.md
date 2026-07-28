@@ -184,29 +184,22 @@ Warning 🟡
 ↓
 Safe 🟢
 
-
 Critical readings are displayed first.
 
 # 8. CSV Export
-
 The system allows users to export warehouse readings into CSV format for reporting and analysis.
 
 # 9. Dark / Light Mode
-
 The dashboard supports:
-
 - Dark mode
 - Light mode
 
 for improved user experience.
 
 # 📊 Database Design
-
 ## Table Name - grain_readings
 
-
 ## Fields
-
 | Field | Description |
 |---|---|
 | reading_id | Unique reading identifier |
@@ -218,12 +211,10 @@ for improved user experience.
 | recorded_at | Date and time of reading |
 
 
-
 6. Sensor Simulation
 
 The sensing node is implemented using:
 ESP32 + DHT22 Sensor
-
 
 using Wokwi simulation.
 The sensor performs:
@@ -239,7 +230,6 @@ Humidity > 100%
 ## 3. Reading Smoothing
 
 Moving average smoothing is applied to reduce sudden spikes and prevent false alarms.
-
 
 # 🚀 Installation and Setup
 
@@ -283,3 +273,55 @@ Status: Danger
 - Out-of-range humidity values
 - Sensor stuck values
 
+
+
+SIH 2026 Level 2 – On-Spot Changes
+Project - Grain Storage Humidity Monitoring for a Village Warehouse**
+
+Change 1 – Threshold Modification
+Requirement:
+Modify the humidity threshold and show the system reacting at the new value.
+Changes Made:
+The danger threshold was changed from **75%** to **70%**.
+**Before**
+
+* Safe: < 60%
+* Warning: 60% – 75%
+* Danger: > 75%
+
+**After**
+
+* Safe: < 60%
+* Warning: 60% – 70%
+* Danger: > 70%
+
+Result
+
+The system now generates alerts earlier when humidity exceeds 70%, helping prevent grain spoilage.
+
+Change 2 – Broken Sensor Reading Handling
+
+Requirement:
+Handle impossible sensor readings and prevent false alarms.
+Changes Made:
+
+Added validation to reject humidity values outside the valid range (0%–100%).
+
+```cpp
+if(humidity < 0 || humidity > 100)
+{
+    Serial.println("Invalid humidity value");
+    Serial.println("Reading discarded");
+    return;
+}
+```
+
+Result
+
+Invalid sensor readings are ignored and do not trigger false alerts.
+
+Files Updated
+
+* https://wokwi.com/projects/470623986376064001 – Updated threshold logic and sensor validation
+* Demo Video – `411723205006_ARUNA_DEVI_C.mp4`
+https://drive.google.com/file/d/1ry_otALrNApkb8y5vphTp60_77M8BSEm/view?usp=sharing
